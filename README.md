@@ -7,13 +7,13 @@ cards, and a password vault, all behind one master password.
 Everything lives on your machine. There is no cloud backend, no account, and no
 telemetry.
 
-![The Artha dashboard: net worth, assets and liabilities, and items that need attention (demo data)](docs/screenshots/dashboard.png)
+![The Artha dashboard on Windows showing net worth, total assets and liabilities, and items that need attention, filled with demo data.](docs/screenshots/dashboard.webp)
 
-| Trends | Accounts |
+| | |
 | --- | --- |
-| ![Net worth over time, asset allocation, and assets vs. liabilities](docs/screenshots/trends.png) | ![Accounts grouped by bank accounts and investments](docs/screenshots/accounts.png) |
+| ![Artha's Cash Flow page for November 2026 with demo data. Cards show money in, money out, what's left over against a savings goal, and the savings rate. Below are plain-sentence insights, a six-month money in versus money out chart, and spending by category with budget markers, two of them over budget.](docs/screenshots/cashflow.webp)<br><sub>Where the money went, in plain sentences, with budgets that tell you when you’re over. Demo data.</sub> | ![Artha's net worth trend line, asset allocation bars, and assets versus liabilities chart.](docs/screenshots/trends.webp)<br><sub>Net worth over time, recorded every time a value changes. Demo data.</sub> |
 
-<sub>Screenshots use made-up demo data.</sub> · The story behind it: [ananddeshpande.in/projects/wealth-manager](https://ananddeshpande.in/projects/wealth-manager/)
+<sub>Screenshots use made-up demo data.</sub> · The case study: [ananddeshpande.in/projects/wealth-manager](https://ananddeshpande.in/projects/wealth-manager/)
 
 ## Installing Artha
 
