@@ -29,3 +29,6 @@ Thumbs.db
 # Stale nested duplicate from an earlier working-directory move — not part of
 # the project, not tracked.
 /wealth-manager/
+
+# Claude Code: personal settings stay local
+**/.claude/settings.local.json
