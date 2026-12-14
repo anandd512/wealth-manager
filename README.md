@@ -1,11 +1,13 @@
 # Artha
 
-A local-first desktop app (Windows, via Electron) for tracking net worth across bank
-accounts, investments, real estate, and loans — plus insurance, ID documents, credit
-cards, and a password vault, all behind one master password.
+A local-first app for Windows (Electron), with an iOS companion app, for tracking net
+worth across bank accounts, investments, real estate, and loans — plus insurance, ID
+documents, credit cards, and a password vault, all behind one master password.
 
-Everything lives on your machine. There is no cloud backend, no account, and no
-telemetry.
+Your data lives on your own devices, encrypted. **Sync is optional:** turn it on to use
+Artha on a second computer or your iPhone, and the server only ever stores encrypted
+data it has no key for. Leave it off and there's no account and nothing leaves your
+computer. There's no telemetry either way.
 
 ![The Artha dashboard on Windows showing net worth, total assets and liabilities, and items that need attention, filled with demo data.](docs/screenshots/dashboard.webp)
 
@@ -38,10 +40,13 @@ folder too if you want everything gone.
 
 - **Your master password can't be recovered.** It encrypts everything; if you forget
   it, the data is gone. Store it in a safe place.
-- **Backups are on you.** Your data exists only on this computer. Use
+- **Without sync, backups are on you.** Your data exists only on this computer. Use
   **Settings → Data → Export backup** regularly and keep the file somewhere other than
   this PC (a USB drive or your own cloud storage). The backup is encrypted with your
   master password.
+- **With sync, keep your recovery key safe.** Sync keeps an encrypted copy in the cloud
+  that only your devices can read. If you lose every signed-in device *and* the recovery
+  key, nobody (including me) can decrypt that copy.
 - **AI auto-fill is optional and uses your own API key.** If you turn it on in
   **Settings → AI**, each document you upload for auto-fill is sent to the provider you
   choose (Anthropic, or your own OpenAI-compatible endpoint) to be read. The extracted
@@ -87,7 +92,7 @@ folder, so running from source on a machine with the app installed opens the sam
 Before that, a fresh install asks **where your data should live**:
 
 - **This device only** — nothing leaves the computer; no account.
-- **Cloud sync** — sign in with Google, Microsoft, or a one-time code emailed to you
+- **Cloud sync** — sign in with Microsoft or a one-time code emailed to you
   (no account password). Everything is encrypted on the device with a key Azure never
   sees; you save a **recovery key** once. A second device (desktop or the mobile app)
   gets the key by being approved from one that's already signed in, or with the
@@ -166,10 +171,13 @@ Each of these happens only when you turn it on or ask for it:
 - **Email reminders** are sent through the SMTP server you configure.
 - **Update checks** contact [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
   to look for a newer release, if you allow automatic checks or click **Check now**.
-- **Stock price lookups** query [Yahoo Finance](https://legal.yahoo.com/us/en/yahoo/privacy/index.html)
-  for the ticker you ask about.
+- **Cloud sync** sends your data to Artha's sync service on Microsoft Azure, encrypted on
+  your device first with a key the service never has. Signing in uses your Microsoft
+  account or a one-time code emailed to you, so your email address is stored with your
+  account. [Microsoft's privacy statement](https://privacy.microsoft.com/privacystatement)
+  applies to the Azure services and Microsoft sign-in.
 
-Everything else, including all your financial data, stays encrypted on your device.
+Everything else stays on your device, and your financial data is always encrypted before it leaves it.
 
 ## What's implemented
 
@@ -180,13 +188,8 @@ Everything else, including all your financial data, stays encrypted on your devi
   gold, crypto), real estate, and loans/liabilities.
   - For Mutual Funds/SIPs, enter one combined current value rather than itemizing
     every fund.
-  - **Stock price auto-sync**: for stock holdings, set a ticker (e.g. `RELIANCE.NS`,
-    `AAPL`) and quantity, and the app fetches the live price from Yahoo Finance's
-    public quote endpoint (no account linking, no API key) and computes the value. A
-    non-INR quote is converted to rupees automatically using a live FX rate from the
-    same endpoint (e.g. for US-listed RSUs).
   - **RSU/ESPP**: tracked as a manual quantity + current value in ₹ (e.g. from your
-    broker's portal like Morgan Stanley StockConnect) — no ticker/auto-sync.
+    broker's portal like Morgan Stanley StockConnect).
   - **Loans**: upload the lender's repayment/amortization schedule PDF and the model
     reads the installment table itself to fill in the principal, interest rate,
     tenure, EMI, start date, and — using today's date — the current outstanding
@@ -239,7 +242,8 @@ Everything else, including all your financial data, stays encrypted on your devi
 
 - **No bank/brokerage account linking** (no Plaid or similar). Values are entered
   manually. This keeps your real banking credentials out of any third party entirely.
-- **No mobile/LAN access** — this is a single-machine desktop app only.
+- **No direct device-to-device or LAN access.** To use Artha on a second computer or
+  the iOS app, turn on the optional cloud sync, which stores only encrypted data.
 - **Document parsing uses a cloud LLM** (Anthropic or your own Azure/OpenAI-compatible
   deployment), not local OCR — uploaded insurance policies *and* ID documents (PAN,
   Aadhaar, passport, etc.) are sent to whichever provider you've configured, using
@@ -253,10 +257,8 @@ Everything else, including all your financial data, stays encrypted on your devi
 
 ## Known limitations / good next steps
 
-- Price auto-sync only covers individual stocks via ticker (Yahoo Finance's free
-  endpoint). Mutual fund NAVs aren't covered by that free endpoint, so MF/SIP values
-  stay manual — a good follow-up would be wiring up AMFI's public NAV file for Indian
-  mutual funds, and a spot-price feed for gold.
+- There's no live price feed: values for stocks, mutual funds and gold are entered by
+  hand.
 - Reminders only fire while the app is running (checked on launch + every 12h). For
   more reliable delivery, consider enabling "Start at login" via Windows settings so
   the app is normally open, or add a Windows Task Scheduler entry that launches it
